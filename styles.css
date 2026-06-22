@@ -1,0 +1,257 @@
+:root {
+    --bg-color: #f4f5f7;
+    --panel-bg: #ffffff;
+    --text-main: #333333;
+    --border-color: #e1e4e8;
+    --primary-blue: #005CB9;
+    --hover-blue: #004a94;
+    --danger: #dc3545;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    padding: 2rem;
+}
+
+.container {
+    max-width: 1600px;
+    min-width: 1200px;
+    margin: 0 auto;
+}
+
+header {
+    margin-bottom: 2rem;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.panel {
+    background: var(--panel-bg);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.builder-panel {
+    min-width: 40%;
+}
+
+h2 {
+    font-size: 1.1rem;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.5rem;
+}
+
+h2:first-of-type {
+    margin-top: 0;
+}
+
+.mt-2 { 
+    margin-top: 2rem;
+ }
+
+.subtitle { font-size: 0.85rem; color: #666; margin-bottom: 1rem; }
+
+/* Form Elements */
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+input[type="text"], select {
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.form-group textarea {
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 1rem;
+    resize: vertical;
+}
+
+button {
+    cursor: pointer;
+    font-weight: 600;
+    border: none;
+    border-radius: 4px;
+    padding: 0.6rem 1.2rem;
+    transition: background 0.2s;
+}
+
+.primary-btn {
+    background: var(--primary-blue);
+    color: white;
+    width: 100%;
+}
+
+.primary-btn:hover { background: var(--hover-blue); }
+
+.secondary-btn {
+    background: var(--border-color);
+    color: var(--text-main);
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.secondary-btn:hover { background: #d1d5da; }
+
+/* Sortable List */
+.sortable-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem;
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    cursor: grab;
+}
+
+.list-item:active { cursor: grabbing; }
+.list-item.drag-over { border-top: 2px solid var(--primary-blue); }
+
+.drag-handle {
+    color: #999;
+    margin-right: 0.5rem;
+    cursor: grab;
+}
+
+.delete-btn {
+    background: none;
+    color: var(--danger);
+    padding: 0.2rem 0.5rem;
+    font-size: 0.9rem;
+}
+
+/* Preview Area */
+.workvivo-mockup {
+    background: #f8f9fa;
+    padding: 2rem 1rem;
+    border-radius: 8px;
+    border: 1px dashed #ccc;
+    overflow: visible;
+}
+
+.preview-container {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+}
+
+/* Pill Buttons */
+.pill-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: white;
+    padding: 0.6rem 1rem;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #1a1a1a;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    white-space: nowrap;
+    border: 1px solid #e1e4e8;
+}
+
+.pill-btn img.icon-img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    flex-shrink: 0;
+    border-radius: 3px;
+}
+
+/* Dropdown Container for "More" */
+.more-container {
+    position: relative;
+    display: inline-block;
+}
+
+.more-btn {
+    cursor: pointer;
+    background: #ffffff;
+}
+
+.more-menu {
+    display: none;
+    position: absolute;
+    top: 105%;
+    left: 0;
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    padding: 0.5rem;
+    flex-direction: column;
+    gap: 0.4rem;
+    z-index: 100;
+    min-width: 180px;
+}
+
+.more-menu .pill-btn {
+    border: none;
+    box-shadow: none;
+    border-radius: 4px;
+    width: 100%;
+    justify-content: flex-start;
+    padding: 0.5rem 0.8rem;
+}
+
+.more-menu .pill-btn:hover {
+    background: #f4f5f7;
+}
+
+.more-container:hover .more-menu {
+    display: flex;
+}
+
+/* JSON Output */
+#json-output {
+    width: 100%;
+    height: 250px;
+    font-family: monospace;
+    padding: 0.8rem;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background: #fcfcfc;
+    resize: vertical;
+}

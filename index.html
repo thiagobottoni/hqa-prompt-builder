@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HQ Agent Prompt Builder</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>HQ Agent Prompt Builder</h1>
+            <p>Build your custom prompts, reorder items, and export the JSON snippet.</p>
+        </header>
+
+        <main class="layout">
+            <section class="panel builder-panel">
+                <h2>1. Choose a Template</h2>
+                <div class="form-group">
+                    <label for="template-select">Template</label>
+                    <select id="template-select">
+                        <option value="scratch">Create from scratch</option>
+                        <option value="english">English</option>
+                        <option value="portuguese">Portuguese</option>
+                        <option value="spanish">Spanish</option>
+                        <option value="french">French</option>
+                    </select>
+                </div>
+
+                <h2>2. Add Menu Item</h2>
+                <div class="form-group">
+                    <label for="item-title">Button Title</label>
+                    <input type="text" id="item-title" placeholder="e.g., Start New Chat">
+                </div>
+                <div class="form-group">
+                    <label for="item-prompt">AI Prompt</label>
+                    <textarea id="item-prompt" rows="3" placeholder="Enter prompt or leave empty for new chats"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="item-icon">Icon</label>
+                    <select id="item-icon">
+                        <option value="create">New Chat (Create)</option>
+                        <option value="workvivo">Workvivo</option>
+                        <option value="servicenow">ServiceNow</option>
+                        <option value="confluence">Confluence</option>
+                        <option value="sharepoint">SharePoint</option>
+                        <option value="cvo">CVO</option>
+                        <option value="ms365">Microsoft 365</option>
+                        <option value="jira">Jira</option>
+                        <option value="box">Box</option>
+                        <option value="x">X (Twitter)</option>
+                        <option value="zoom">Zoom</option>
+                        <option value="onedrive">OneDrive</option>
+                        <option value="outlook">Outlook</option>
+                        <option value="google">Google</option>
+                        <option value="gdrive">Google Drive</option>
+                        <option value="gmail">Gmail</option>
+                        <option value="gcalendar">Google Calendar</option>
+                        <option value="workday">Workday</option>
+                    </select>
+                </div>
+                <button id="add-btn" class="primary-btn">Add Item</button>
+
+                <h2 class="mt-2">3. Reorder & Manage</h2>
+                <p class="subtitle">Drag and drop to reorder.</p>
+                <div id="item-list" class="sortable-list">
+                    </div>
+            </section>
+
+            <section class="panel preview-panel">
+                <h2>Live Preview</h2>
+                <div class="workvivo-mockup">
+                    <div id="preview-container" class="preview-container">
+                        </div>
+                </div>
+
+                <h2 class="mt-2">JSON Output</h2>
+                <textarea id="json-output" readonly></textarea>
+                <button id="copy-btn" class="secondary-btn">Copy JSON</button>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
