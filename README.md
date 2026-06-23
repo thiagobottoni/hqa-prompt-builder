@@ -1,8 +1,8 @@
 # Workvivo HQ Agent Prompt Builder
 
-A lightweight web application designed for internal teams to build, preview, and export JSON configurations for the Workvivo HQ Agent widget. 
+This tool provides a Live Preview of the Workvivo AI Agent widget, allowing users to build custom prompts and visualize exactly how AI pills will appear before implementing the code. 
 
-This tool provides a high-fidelity "Live Preview" of the Workvivo AI Agent widget, allowing users to build custom prompts and visualize exactly how buttons will appear before implementing the code.
+A lightweight web application designed for internal teams to build, preview, and export JSON configurations for the Workvivo HQ Agent widget. 
 
 ## Key Features
 
