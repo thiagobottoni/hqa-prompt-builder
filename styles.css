@@ -254,3 +254,8 @@ pre {
     overflow: auto;
     resize: vertical;
 }
+
+pre[contenteditable="true"]:focus,
+code[contenteditable="true"]:focus {
+    outline: none;
+}

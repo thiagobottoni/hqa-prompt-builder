@@ -78,6 +78,7 @@ const itemList = document.getElementById('item-list');
 const previewContainer = document.getElementById('preview-container');
 const jsonOutput = document.getElementById('json-output');
 const copyBtn = document.getElementById('copy-btn');
+const editBtn = document.getElementById('edit-btn');
 
 let draggedItemIndex = null;
 
@@ -85,6 +86,7 @@ let draggedItemIndex = null;
 templateSelect.addEventListener('change', handleTemplateChange);
 addBtn.addEventListener('click', addItem);
 copyBtn.addEventListener('click', copyToClipboard);
+editBtn.addEventListener('click', toggleEditMode);
 
 function handleTemplateChange() {
     const selected = templateSelect.value;
@@ -262,6 +264,29 @@ function copyToClipboard() {
     }).catch(err => {
         console.error('Failed to copy text: ', err);
     });
+}
+
+function toggleEditMode() {
+    const codeElement = document.getElementById('json-output');
+    codeElement.contentEditable = codeElement.contentEditable === "true" ? "false" : "true";
+
+    if (codeElement.contentEditable === "true") {
+        editBtn.innerText = 'Edit Mode turned ON. Click here to SAVE changes';    
+    } else {
+        editBtn.innerText = 'Edit Output';
+        try {
+            const parsedData = JSON.parse(codeElement.textContent);
+            if (Array.isArray(parsedData)) {
+                menuItems = parsedData;
+                updateUI();
+            } else {
+                alert('Invalid JSON format. Please ensure it is an array of objects.');
+            }
+        } catch (e) {
+            alert('Invalid JSON format. Please correct the errors.');
+        }
+    }
+    
 }
 
 // Load page with the 'Create from scratch' template
