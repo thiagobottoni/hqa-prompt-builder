@@ -235,20 +235,33 @@ function createPillElement(item) {
 }
 
 function updateJSON() {
-    jsonOutput.value = JSON.stringify(menuItems, null, 4);
+    const jsonString = JSON.stringify(menuItems, null, 4);
+    const codeElement = document.getElementById('json-output');
+    
+    // Update the output with syntax highlighting if Prism is available
+    if (window.Prism && Prism.languages.json) {
+        // Use Prism to highlight the JSON
+        codeElement.innerHTML = Prism.highlight(jsonString, Prism.languages.json, 'json');
+    } else {
+        // Fallback to plain text if Prism is not available
+        codeElement.textContent = jsonString;
+    }
 }
 
 function copyToClipboard() {
     if (menuItems.length === 0) return;
     
-    jsonOutput.select();
-    document.execCommand('copy');
+    const textToCopy = JSON.stringify(menuItems, null, 4);
     
-    const originalText = copyBtn.innerText;
-    copyBtn.innerText = 'Copied!';
-    setTimeout(() => {
-        copyBtn.innerText = originalText;
-    }, 2000);
+    navigator.clipboard.writeText(textToCopy).then(() => {
+        const originalText = copyBtn.innerText;
+        copyBtn.innerText = 'Copied!';
+        setTimeout(() => {
+            copyBtn.innerText = originalText;
+        }, 2000);
+    }).catch(err => {
+        console.error('Failed to copy text: ', err);
+    });
 }
 
 // Load page with the 'Create from scratch' template

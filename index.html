@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HQ Agent Prompt Builder</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
 </head>
 <body>
     <div class="container">
@@ -68,19 +69,21 @@
             </section>
 
             <section class="panel preview-panel">
-                <h2>Live Preview</h2>
+                <h2>Preview</h2>
                 <div class="workvivo-mockup">
                     <div id="preview-container" class="preview-container">
-                        </div>
+                    </div>
                 </div>
 
                 <h2 class="mt-2">JSON Output</h2>
-                <textarea id="json-output" readonly></textarea>
+                <pre contenteditable="false"><code id="json-output" class="language-json"></code></pre>
                 <button id="copy-btn" class="secondary-btn">Copy JSON</button>
             </section>
         </main>
     </div>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
