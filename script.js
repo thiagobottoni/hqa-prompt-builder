@@ -26,7 +26,17 @@ const hqIcons = {
 // Populate default menu items for multiple languages
 const templates = {
     scratch: [],
-    english: [
+    englishUs: [
+        { title: "Start New Chat", prompt: "", icon: "create" },
+        { title: "Summarize Content", prompt: "Summarize latest updates for the last 5 days.", icon: "workvivo" },
+        { title: "Latest News", prompt: "Summarize latest news for the last 30 days.", icon: "workvivo" },
+        { title: "Expense Report", prompt: "@workday Review My Latest Expense Report", icon: "workday" },
+        { title: "Open Tickets", prompt: "@servicenow list and summarize all of my opened tickets", icon: "servicenow" },
+        { title: "Latest Files", prompt: "@googledrive view latest updated files", icon: "gdrive" },
+        { title: "Timeoff Balance", prompt: "@workday View My Timeoff Balance", icon: "workday" },
+        { title: "Hardware Request", prompt: "@servicenow Review My Hardware Request", icon: "servicenow" }
+    ],
+    englishUk: [
         { title: "Start New Chat", prompt: "", icon: "create" },
         { title: "Summarise Content", prompt: "Summarise latest updates for the last 5 days.", icon: "workvivo" },
         { title: "Latest News", prompt: "Summarise latest news for the last 30 days.", icon: "workvivo" },
