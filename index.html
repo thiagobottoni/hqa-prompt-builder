@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HQ Agent Prompt Builder</title>
+    <title>HQ Agent Pill Builder</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>HQ Agent Prompt Builder</h1>
-            <p>Build your custom prompts, reorder items, and export the JSON snippet.</p>
+            <h1>HQ Agent Pill Builder</h1>
+            <p>Build your custom pills, prompts, reorder items, and export the JSON snippet.</p>
         </header>
 
         <main class="layout">
@@ -28,10 +28,12 @@
                         <option value="french">French</option>
                     </select>
                 </div>
+                <p class="arrow-down">↓</p>
 
-                <h2>2. Add Menu Item</h2>
+                <h2>2. Add Pill</h2>
+                <p class="subtitle">Create one or multiple pills.</p>
                 <div class="form-group">
-                    <label for="item-title">Button Title</label>
+                    <label for="item-title">Pill Title</label>
                     <input type="text" id="item-title" placeholder="e.g., Start New Chat">
                 </div>
                 <div class="form-group">
@@ -61,7 +63,8 @@
                         <option value="workday">Workday</option>
                     </select>
                 </div>
-                <button id="add-btn" class="primary-btn">Add Item</button>
+                <button id="add-btn" class="primary-btn">Add Pill</button>
+                <p class="arrow-down">↓</p>
 
                 <h2 class="mt-2">3. Reorder & Manage</h2>
                 <p class="subtitle">Drag and drop to reorder.</p>
@@ -78,7 +81,7 @@
 
                 <h2 class="mt-2">JSON Output</h2>
                 <pre contenteditable="false"><code id="json-output" class="language-json"></code></pre>
-                <button id="copy-btn" class="secondary-btn">Copy JSON</button>
+                <button id="copy-btn" class="secondary-btn">Copy Snippet</button>
                 <button id="edit-btn" class="secondary-btn">Edit Output</button>
             </section>
         </main>
