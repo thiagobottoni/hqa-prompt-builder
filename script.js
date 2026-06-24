@@ -299,5 +299,5 @@ function toggleEditMode() {
     
 }
 
-// Load page with the 'Create from scratch' template
+// Load page with the 'Create from scratch' template selected by default
 handleTemplateChange();
